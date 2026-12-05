@@ -9,7 +9,8 @@ toc-title: "Jump to"
 #| echo: false
 #| message: false
 #| warning: false
-library(yaml); library(glue)
+# Publications are read from _data/publications.bib (BibTeX).
+# The parser and HTML helpers are in _data/read_bib.R (base R, no packages).
 
 find_data <- function(f) {
   p <- file.path("_data", f); if (file.exists(p)) return(p)
@@ -17,39 +18,25 @@ find_data <- function(f) {
   stop(paste("Cannot find", f))
 }
 
-pubs <- yaml::read_yaml(find_data("publications.yml"))
+source(find_data("read_bib.R"))
+bib <- read_bib(find_data("publications.bib"))
 
-render_tags <- function(tags) {
-  if (is.null(tags)) return("")
-  spans <- paste0('<span class="dc-tag">', tags, '</span>', collapse=" ")
-  paste0('<div class="dc-tag-row" style="margin-top:0.6rem;">', spans, '</div>')
-}
-
-render_pub <- function(p) {
-  doi  <- if (!is.null(p$doi)) glue('<a class="dc-pub-link" href="https://doi.org/{p$doi}" target="_blank">DOI &rarr;</a>') else ""
-  pdf  <- if (!is.null(p$pdf)) glue('<a class="dc-pub-link" href="{p$pdf}" target="_blank">&darr; PDF</a>') else ""
-  abst <- if (!is.null(p$abstract)) glue('<p class="dc-pub-abstract">{p$abstract}</p>') else ""
-  auth <- gsub("\\*\\*(.*?)\\*\\*", "<strong>\\1</strong>", p$authors)
-  glue('
-<div class="dc-pub">
-  <div class="dc-pub-year">{p$year}</div>
-  <div>
-  <div class="dc-pub-title">{p$title}</div>
-  <div class="dc-pub-authors">{auth}</div>
-  <div class="dc-pub-venue">{p$journal}</div>
-  {abst}
-  {render_tags(p$tags)}
-  <div class="dc-pub-links">{doi}{pdf}</div>
-  </div>
-</div>')
-}
-
-render_section <- function(items, label, num) {
-  if (is.null(items) || length(items)==0) return(invisible(NULL))
-  cat(glue('\n\n## {label}\n\n'))
-  cat(glue('<div class="dc-divider"><span class="dc-divider-label">{num} — {label}</span><div class="dc-divider-line"></div></div>\n'))
-  items <- items[order(sapply(items, function(p) p$year), decreasing=TRUE)]
-  for (p in items) cat(render_pub(p), "\n")
+# One section per type, then years newest first inside each section
+render_bib_section <- function(entries, label, num) {
+  if (length(entries) == 0) return(invisible(NULL))
+  cat(sprintf('\n\n## %s\n\n', label))
+  cat(sprintf('<div class="dc-divider"><span class="dc-divider-label">%s — %s</span><div class="dc-divider-line"></div></div>\n', num, label))
+  years  <- as.integer(sapply(entries, function(e) bib_clean(e$fields$year)))
+  titles <- sapply(entries, function(e) bib_clean(e$fields$title))
+  ord <- order(-years, titles)
+  last <- NA
+  for (k in ord) {
+    if (is.na(last) || years[k] != last) {
+      cat(sprintf('\n<h3 class="dc-pub-yearhead" style="font-family:var(--f-mono);font-size:0.7rem;letter-spacing:0.08em;color:var(--muted);margin:2.5rem 0 0;">%s</h3>\n', years[k]))
+      last <- years[k]
+    }
+    cat(bib_entry_html(entries[[k]]))
+  }
 }
 ```
 
@@ -74,10 +61,13 @@ render_section <- function(items, label, num) {
 ```{r}
 #| echo: false
 #| output: asis
-render_section(pubs$journal,          "Journal Articles",        "01")
-render_section(pubs$`book-chapters`,  "Book Chapters",           "02")
-render_section(pubs$conference,       "Conference Papers",        "03")
-render_section(pubs$reports,          "Reports & Other Outputs", "04")
+# Group entries by section (from the BibTeX type), then render each section
+sect <- sapply(bib, function(e) bib_section_for(e$type))
+secs <- split(bib, sect)
+for (nm in names(secs)) {
+  parts <- strsplit(nm, "\\|")[[1]]
+  render_bib_section(secs[[nm]], parts[2], parts[1])
+}
 ```
 
 ```{=html}
