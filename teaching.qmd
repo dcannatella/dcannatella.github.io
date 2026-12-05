@@ -73,25 +73,30 @@ toc: false
       <div class="dc-card" style="border:none;">
         <div style="font-family:var(--f-mono);font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--forest-2);margin-bottom:0.5rem;">MSc Urbanism · TU Delft</div>
         <h3 class="dc-work-title">Applied Spatial Analytics for SUstainable Urban Future</h3>
-        <p style="font-family:var(--f-display);font-size:0.82rem;line-height:1.75;color:var(--muted);">[Brief description of what students do, what methods they learn, what skills they leave with.]</p>
+        <!-- DRAFT (guess, please check): description written from the course title only -->
+        <p style="font-family:var(--f-display);font-size:0.82rem;line-height:1.75;color:var(--muted);">Students learn to turn urban data into evidence for sustainable design decisions. The course covers spatial analysis workflows in QGIS and R, from cleaning and joining data to mapping indicators and testing scenarios, and ends with a reproducible analysis of a real urban problem. Students leave able to choose suitable methods, document them so others can repeat them, and communicate results to designers and planners.</p>
         <a href="https://www.studyguide.tudelft.nl/opleidingen/study-guide/educations/10541#/details/11176" class="dc-btn dc-btn-outline" style="margin-top:1rem;font-size:0.5rem;">Syllabus ↓</a>
       </div>
       <div class="dc-card" style="border:none;">
         <div style="font-family:var(--f-mono);font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--forest-2);margin-bottom:0.5rem;">MSc Urbanism · TU Delft</div>
         <h3 class="dc-work-title">Geographical Information Systems (GIS) and Cartography</h3>
-        <p style="font-family:var(--f-display);font-size:0.82rem;line-height:1.75;color:var(--muted);">[Brief description.]</p>
+        <!-- DRAFT (guess, please check): description written from the course title only -->
+        <p style="font-family:var(--f-display);font-size:0.82rem;line-height:1.75;color:var(--muted);">An introduction to how geographic information is stored, analysed and mapped. Students work in QGIS on coordinate systems, vector and raster data, and spatial queries, then design maps that communicate a planning argument clearly and honestly. Students leave with a working GIS toolkit and a critical sense of how map choices shape what viewers see.</p>
         <a href="https://www.studyguide.tudelft.nl/opleidingen/study-guide/educations/10542#/details/106796" class="dc-btn dc-btn-outline" style="margin-top:1rem;font-size:0.5rem;">Syllabus ↓</a>
       </div>
       <div class="dc-card" style="border:none;">
         <div style="font-family:var(--f-mono);font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--forest-2);margin-bottom:0.5rem;">MSc Urbanism · TU Delft</div>
         <h3 class="dc-work-title">Area (Re)development - GeoExpert Role</h3>
-        <p style="font-family:var(--f-display);font-size:0.82rem;line-height:1.75;color:var(--muted);">[Brief description.]</p>
+        <!-- DRAFT (guess, please check): description written from the course title only -->
+        <p style="font-family:var(--f-display);font-size:0.82rem;line-height:1.75;color:var(--muted);">Students take on the role of GeoExpert for an area redevelopment project, supplying the spatial evidence the design team needs. They gather and assess data, produce maps and analyses to support site decisions, and present their findings to the wider team. Students leave able to act as the spatial analyst in a multidisciplinary design process.</p>
         <a href="https://www.studyguide.tudelft.nl/opleidingen/study-guide/educations/10540#/details/10652" class="dc-btn dc-btn-outline" style="margin-top:1rem;font-size:0.5rem;">Syllabus ↓</a>
       </div>
       <div class="dc-card" style="border:none;">
         <div style="font-family:var(--f-mono);font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--forest-2);margin-bottom:0.5rem;">Workshop</div>
-        <h3 class="dc-work-title">[Workshop Name]</h3>
-        <p style="font-family:var(--f-display);font-size:0.82rem;line-height:1.75;color:var(--muted);">[Brief description.]</p>
+        <!-- DRAFT (guess, please check): title taken from the 2024 Rbanism talk in speaking.yml; not confirmed as a teaching workshop -->
+        <h3 class="dc-work-title">GIS and R for Urban Resilience</h3>
+        <!-- DRAFT (guess, please check): description written from the title only -->
+        <p style="font-family:var(--f-display);font-size:0.82rem;line-height:1.75;color:var(--muted);">A hands-on session on spatial data workflows in R for urban resilience questions, such as mapping exposure to heat or flooding and comparing neighbourhoods. Participants leave with a reproducible script and the confidence to adapt it to their own city data.</p>
       </div>
     </div>
   </div>
